@@ -121,7 +121,7 @@ function App() {
           <div className="row align-items-center w-100">
             <div className="col-lg-6 text-center text-lg-start mb-5 mb-lg-0 hero-text-col">
               <h1 className="display-4 fw-bold mb-3 hero-title animate-fade-up">The Modern EHR for a Brighter Healthcare Future</h1>
-              <p className="lead mb-4 hero-subtitle animate-fade-up delay-100">Unify your patient data, streamline collaboration, and secure your practice with Luminous—the beautifully designed EHR.</p>
+              <p className="lead mb-4 hero-subtitle animate-fade-up delay-100">Unify your patient data, streamline collaboration, and secure your practice with Luminous, the beautifully designed EHR.</p>
               <div className="animate-fade-up delay-200">
                 <button onClick={openModal} className="btn btn-luminous btn-lg mb-4">Get Started</button>
               </div>
@@ -199,7 +199,7 @@ function App() {
             <div className="col-lg-6 mb-4 mb-lg-0 feature-text-left">
               <h3 className="fw-bold feature-heading">Unified Patient Journal</h3>
               <p className="feature-description">
-                A continuous, holistic medical history overview. Unlike traditional systems, Lumiere allows you to browse patient records simultaneously without 'breaking the glass', solving the fragmented journal problem.
+                A continuous, holistic medical history overview. Unlike traditional systems, Luminous allows you to browse patient records simultaneously without 'breaking the glass', solving the fragmented journal problem.
               </p>
             </div>
             <div className="col-lg-6">
@@ -231,7 +231,7 @@ function App() {
             <div className="col-lg-6 mb-4 mb-lg-0 feature-text-left">
               <h3 className="fw-bold feature-heading">Multi-Access & Concurrent Collaboration</h3>
               <p className="feature-description">
-                Role-Based Access Control with real-time multi-user sync. Whether you are a solo practitioner needing offline privacy, or a multi-doctor clinic requiring concurrent actions and editable reports in a single patient journal, Lumiere adapts to you.
+                Role-Based Access Control with real-time multi-user sync. Whether you are a solo practitioner needing offline privacy, or a multi-doctor clinic requiring concurrent actions and editable reports in a single patient journal, Luminous adapts to you.
               </p>
             </div>
             <div className="col-lg-6">
@@ -279,7 +279,7 @@ function App() {
             <div className="col-lg-6 order-lg-last mb-4 mb-lg-0 feature-text-right">
               <h3 className="fw-bold feature-heading">Offline-First Architecture</h3>
               <p className="feature-description">
-                No internet? Server downtime? No problem. Lumiere is natively built with a powerful offline-first architecture. Access patient journals, create reports, and manage your practice continuously—all of your data automatically and securely syncs the moment your connection is restored.
+                No internet? Server downtime? No problem. Luminous is natively built with a powerful offline-first architecture. Access patient journals, create reports, and manage your practice continuously. All of your data automatically and securely syncs the moment your connection is restored.
               </p>
             </div>
             <div className="col-lg-6 order-lg-first">
