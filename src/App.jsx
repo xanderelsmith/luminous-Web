@@ -397,7 +397,7 @@ function App() {
         <div className="cta-content glass-card">
           <h3 className="fw-bold mb-3">Ready to Illuminate Your Practice?</h3>
           <p className="mb-4">Join healthcare professionals who trust Luminous to power their patient care. Start your free trial today!</p>
-          <button onClick={openModal} className="btn-luminous-custom" type="button">Join the Waitlist</button>
+          <button onClick={openModal} className="btn-luminous-custom" type="button">Request Access</button>
         </div>
       </section>
 
@@ -431,7 +431,7 @@ function App() {
         </div>
       </footer>
 
-      {/* Waitlist Modal */}
+      {/* Registration / Request Access Modal */}
       {isModalOpen && (
         <div className="modal-custom show" onClick={(e) => e.target.classList.contains('modal-custom') && closeModal()}>
           <div className="modal-content-custom glass-modal">
@@ -439,8 +439,8 @@ function App() {
 
             {!isSubmitted ? (
               <>
-                <h4 className="fw-bold mb-3 text-center pe-4">Join the Waitlist</h4>
-                <p className="text-muted mb-4 text-center">Be the first to know when we launch. Enter your email below:</p>
+                <h4 className="fw-bold mb-3 text-center pe-4">Request Access</h4>
+                <p className="text-muted mb-4 text-center">Register your practice or request access. Enter your details below:</p>
                 <form action="https://docs.google.com/forms/d/e/1FAIpQLSeI70DcqGU6rjLk0OpDBqDVXnwLGU9cw4I0SMLQ6E4PeU351w/formResponse" method="POST" target="hidden_iframe" onSubmit={handleSubmit}>
                   <div className="mb-3 text-start">
                     <label htmlFor="waitlistName" className="form-label fw-semibold">Name</label>
@@ -451,15 +451,15 @@ function App() {
                     <input type="email" id="waitlistEmail" name="entry.1938026491" placeholder="Your email address" required className="form-control input-custom" />
                   </div>
                   <button type="submit" className="btn-luminous-custom w-100" disabled={isSubmitting}>
-                    {isSubmitting ? 'Submitting...' : 'Join Waitlist'}
+                    {isSubmitting ? 'Submitting...' : 'Submit Request'}
                   </button>
                 </form>
               </>
             ) : (
               <div className="success-message-custom text-center py-4">
                 <i className="bi bi-check-circle-fill d-block mb-3" style={{ fontSize: '3.5rem', color: 'var(--secondary-color)' }}></i>
-                <h4 className="fw-bold mb-2">You're on the list!</h4>
-                <p className="text-muted mb-0">Thank you for joining the waitlist. We'll be in touch soon.</p>
+                <h4 className="fw-bold mb-2">Request Received!</h4>
+                <p className="text-muted mb-0">Thank you for registering with Luminous EHR. We'll be in touch shortly.</p>
               </div>
             )}
             <iframe name="hidden_iframe" id="hidden_iframe" style={{ display: 'none' }}></iframe>

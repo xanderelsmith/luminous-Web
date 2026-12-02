@@ -57,12 +57,12 @@ export default async function handler(req, res) {
 
   try {
     await transporter.sendMail({
-      from: `"Luminous EHR Waitlist" <${smtpUser}>`,
+      from: `"Luminous EHR" <${smtpUser}>`,
       to: notifyTo,
       replyTo: email,
-      subject: `New Luminous EHR Waitlist Signup: ${name}`,
+      subject: `New Luminous EHR Registration / Request: ${name}`,
       text: [
-        'New Luminous EHR Waitlist Submission',
+        'New Luminous EHR Registration / Access Request',
         '',
         `Name: ${name}`,
         `Email: ${email}`,
@@ -70,7 +70,7 @@ export default async function handler(req, res) {
       ].join('\n'),
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #1e293b;">
-          <h2 style="color: #0f766e; margin-bottom: 12px;">New Luminous EHR Waitlist Signup</h2>
+          <h2 style="color: #0f766e; margin-bottom: 12px;">New Luminous EHR Registration / Access Request</h2>
           <p style="margin: 0 0 16px;">Someone just submitted their details on the Luminous website:</p>
           <table style="width: 100%; border-collapse: collapse; background: #f8fafc; border-radius: 8px;">
             <tr>
