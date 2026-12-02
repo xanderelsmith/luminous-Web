@@ -4,6 +4,7 @@ import './index.css';
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
@@ -79,16 +80,38 @@ function App() {
   const closeModal = () => {
     setIsModalOpen(false);
     setIsSubmitted(false);
+    setIsSubmitting(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const form = e.target;
-    // We can submit the form to the hidden iframe
+    const name = form.elements['entry.90349186']?.value.trim() || '';
+    const email = form.elements['entry.1938026491']?.value.trim() || '';
+
+    setIsSubmitting(true);
+
+    // Store submission in the Google Form via the hidden iframe
     form.submit();
-    setTimeout(() => {
+
+    // Also notify xanderelsmith@gmail.com via the SMTP serverless endpoint
+    try {
+      const response = await fetch('/api/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email }),
+      });
+      if (!response.ok) {
+        console.warn('Email notification failed:', await response.text());
+      }
+    } catch (err) {
+      console.warn('Email notification error:', err);
+    } finally {
+      setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 1000);
+    }
   };
 
   return (
@@ -427,7 +450,9 @@ function App() {
                     <label htmlFor="waitlistEmail" className="form-label fw-semibold">Email address</label>
                     <input type="email" id="waitlistEmail" name="entry.1938026491" placeholder="Your email address" required className="form-control input-custom" />
                   </div>
-                  <button type="submit" className="btn-luminous-custom w-100">Join Waitlist</button>
+                  <button type="submit" className="btn-luminous-custom w-100" disabled={isSubmitting}>
+                    {isSubmitting ? 'Submitting...' : 'Join Waitlist'}
+                  </button>
                 </form>
               </>
             ) : (
