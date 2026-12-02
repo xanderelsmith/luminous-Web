@@ -54,6 +54,9 @@ export default async function handler(req, res) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const submittedAt = new Date().toISOString();
+  const googleFormUrl =
+    process.env.GOOGLE_FORM_URL ||
+    'https://docs.google.com/forms/d/e/1FAIpQLSeI70DcqGU6rjLk0OpDBqDVXnwLGU9cw4I0SMLQ6E4PeU351w/viewform';
 
   try {
     await transporter.sendMail({
@@ -67,6 +70,8 @@ export default async function handler(req, res) {
         `Name: ${name}`,
         `Email: ${email}`,
         `Submitted At: ${submittedAt}`,
+        '',
+        `Access it here: ${googleFormUrl}`,
       ].join('\n'),
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #1e293b;">
@@ -86,6 +91,9 @@ export default async function handler(req, res) {
               <td style="padding: 10px 14px;">${submittedAt}</td>
             </tr>
           </table>
+          <p style="margin: 16px 0 0;">
+            Access it here: <a href="${googleFormUrl}" target="_blank" rel="noopener noreferrer">${googleFormUrl}</a>
+          </p>
         </div>
       `,
     });
